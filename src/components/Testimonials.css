@@ -1,0 +1,92 @@
+.testimonials-section {
+  background-color: var(--color-white);
+  border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+.testim-header {
+  text-align: center;
+  margin-bottom: 5rem;
+}
+
+.testim-header h2 {
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+}
+
+.testim-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.testim-card {
+  background: var(--color-off-white);
+  padding: 4rem 3rem;
+  border-radius: var(--radius-lg);
+  position: relative;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.testim-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+}
+
+.quote-icon {
+  color: var(--color-orange);
+  opacity: 0.2;
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+}
+
+.testim-quote {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--color-navy);
+  margin-bottom: 3rem;
+  position: relative;
+  z-index: 1;
+}
+
+.testim-author {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.author-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--color-navy);
+  color: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+
+.author-info h4 {
+  font-size: 1.125rem;
+  margin-bottom: 0.2rem;
+}
+
+.author-info span {
+  font-size: 0.9rem;
+  color: var(--color-text);
+}
+
+@media (max-width: 900px) {
+  .testim-grid {
+    grid-template-columns: 1fr;
+  }
+  .testim-card {
+    padding: 3rem 2rem;
+  }
+}

@@ -1,0 +1,11 @@
+/* Portfolio Page — page-specific overrides only */
+
+.portfolio-page .page-hero {
+  background: linear-gradient(135deg, #0a1128 0%, #0f172a 60%, #1a0f1a 100%);
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 2.5rem;
+}

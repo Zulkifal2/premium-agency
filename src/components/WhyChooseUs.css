@@ -1,0 +1,224 @@
+/* ═══════════════════════════════════════════════════
+   WHY CHOOSE US — Cinematic Intro & Interactive Panel
+══════════════════════════════════════════════════ */
+
+.why-choose-us {
+  background-color: #ffffff;
+  position: relative;
+  margin-top: 5vh;
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-top: 1px solid rgba(15,23,42,0.05);
+}
+
+/* ── CINEMATIC WRAPPERS ── */
+.wcu-pin-wrap {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+
+.wcu-main-heading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* Start perfectly centered absolutely */
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(38px, 4vw, 56px);
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  z-index: 20;
+  margin: 0;
+  will-change: transform, opacity;
+}
+
+/* ONLY THE CONTENT LAYER IS RELATIVE, GRID DOMINATES LAYOUT */
+.wcu-content {
+  position: relative; 
+  top: 0;
+  height: auto; 
+  width: 100%;
+  z-index: 10;
+  will-change: transform, opacity;
+}
+
+.wcu-layout {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 6rem;
+  align-items: flex-start;
+}
+
+/* ═══════════════════════════════════════════════════
+   LEFT SIDE: STATIC MESSAGING
+══════════════════════════════════════════════════ */
+.wcu-left-side {
+  position: relative;
+}
+
+.wcu-heading-target {
+  /* An invisible placeholder ensuring perfectly mapped GSAP dynamic routing */
+  height: clamp(30px, 3.5vw, 50px);
+  margin-bottom: 1.5rem;
+  width: 100%;
+  pointer-events: none;
+}
+
+.wcu-left-header .wcu-p {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(16px, 1.4vw, 20px);
+  color: rgba(15, 23, 42, 0.7);
+  max-width: 440px;
+  margin: 0;
+  line-height: 1.6;
+  will-change: transform, opacity;
+}
+
+/* ═══════════════════════════════════════════════════
+   RIGHT SIDE: INTERACTIVE SWAP PANEL
+══════════════════════════════════════════════════ */
+.wcu-right-side {
+  position: relative;
+  width: 100%;
+  min-height: 480px;
+  will-change: transform, opacity;
+}
+
+/* ── LIST VIEW ── */
+.wcu-right-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.wcu-list-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.8rem 1.5rem;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.wcu-hover-bg {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.03);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 0;
+  border-radius: 8px;
+}
+
+.wcu-item-text {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 600;
+  color: #0f172a;
+  z-index: 1;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.wcu-item-arrow {
+  color: rgba(15, 23, 42, 0.4);
+  z-index: 1;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.wcu-list-item:hover .wcu-hover-bg {
+  opacity: 1;
+}
+.wcu-list-item:hover .wcu-item-text {
+  color: #f97316;
+  transform: translateX(10px);
+}
+.wcu-list-item:hover .wcu-item-arrow {
+  transform: translateX(8px);
+  color: #f97316;
+}
+
+/* ── DETAIL VIEW ── */
+.wcu-detail-view {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.wcu-back-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: rgba(15, 23, 42, 0.6);
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 2.5rem;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+.wcu-back-btn:hover {
+  color: #f97316;
+  transform: translateX(-4px);
+}
+
+.wcu-active-content h3 {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(28px, 3vw, 42px);
+  color: #0f172a;
+  margin: 0 0 1.2rem 0;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02rem;
+}
+
+.wcu-active-content p {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(16px, 1.25vw, 19px);
+  color: rgba(15, 23, 42, 0.7);
+  line-height: 1.7;
+  margin: 0;
+  max-width: 500px;
+}
+
+.wcu-active-icon-wrapper {
+  color: #f97316;
+  margin-bottom: 1.5rem;
+  display: inline-block;
+  background: rgba(249, 115, 22, 0.08); 
+  padding: 1rem;
+  border-radius: 12px;
+}
+
+/* ═══════════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════════ */
+@media (max-width: 960px) {
+  .wcu-layout {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .wcu-right-side {
+    min-height: auto;
+  }
+  .wcu-list-item {
+    padding: 1.5rem 0.5rem;
+  }
+}

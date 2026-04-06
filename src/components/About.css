@@ -1,0 +1,162 @@
+/* --------- Root Section --------- */
+.story {
+  /* Requirement: 400vh minimum */
+  height: 400vh;
+  background: var(--color-off-white, #ffffff);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Pinned viewport-sized stage */
+.story__pin {
+  height: 100vh;
+  width: 100%;
+  position: relative;
+}
+
+/* Premium grid spacing */
+.story__grid {
+  height: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 56px);
+  display: grid;
+  grid-template-columns: minmax(260px, 0.95fr) minmax(0, 1.6fr);
+  gap: clamp(28px, 4vw, 72px);
+  align-items: center;
+}
+
+/* --------- LEFT COLUMN --------- */
+.story__left {
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.story__leftInner {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 2.2vh, 26px);
+}
+
+.story__word {
+  font-family: var(--font-heading, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  font-size: clamp(38px, 4.2vw, 64px);
+  color: var(--color-navy, #0b1f3a);
+
+  /* Only transform + opacity + filter are animated. */
+  will-change: transform, color;
+
+  /* Stabilize text rendering during transforms */
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* --------- RIGHT COLUMN --------- */
+.story__right {
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.story__stage {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+
+  /* Helps prevent subpixel shimmer while pinning + scrubbing */
+  transform: translateZ(0);
+}
+
+/* each block is "conceptually" 100vh; we stack them in the 100vh stage and animate */
+.story__block {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+
+  /* prevent accidental selection while scrubbing */
+  user-select: none;
+  pointer-events: none;
+
+  will-change: transform, opacity, filter;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.story__blockInner {
+  width: 100%;
+  padding-right: clamp(0px, 1vw, 12px);
+}
+
+.story__rightText {
+  margin: 0;
+  max-width: 32ch;
+
+  font-family: var(--font-heading, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+
+  font-size: clamp(40px, 4.6vw, 78px);
+  color: var(--color-orange, #ff6a00);
+
+  /* Performance */
+  will-change: transform, opacity, filter;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* subtle detail line for agency polish */
+.story__hairline {
+  position: absolute;
+  left: 0;
+  right: 18%;
+  bottom: clamp(18px, 3vh, 28px);
+  height: 1px;
+  background: rgba(11, 31, 58, 0.1);
+  pointer-events: none;
+}
+
+/* --------- Responsive --------- */
+@media (max-width: 920px) {
+  .story__grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .story__left {
+    height: auto;
+    padding-top: 6vh;
+  }
+
+  .story__right {
+    height: calc(100vh - 12vh);
+  }
+
+  .story__stage {
+    height: calc(100vh - 12vh);
+  }
+
+  .story__rightText {
+    max-width: 26ch;
+  }
+
+  .story__hairline {
+    right: 0;
+  }
+}
+
+/* Reduce motion support */
+@media (prefers-reduced-motion: reduce) {
+  .story__word,
+  .story__block,
+  .story__rightText {
+    will-change: auto;
+  }
+}

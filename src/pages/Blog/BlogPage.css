@@ -1,0 +1,11 @@
+/* Blog Page — page-specific overrides only */
+
+.blog-page .page-hero {
+  background: linear-gradient(135deg, #0a1128 0%, #0f172a 60%, #0a1a0f 100%);
+}
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2.5rem;
+}

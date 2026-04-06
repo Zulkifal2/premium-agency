@@ -1,0 +1,99 @@
+/* =============================================
+   Shared Page Styles — imported by all inner pages
+   ============================================= */
+
+/* Base wrapper — dark background matching landing */
+.page-wrapper {
+  padding-top: 90px; /* offset for fixed header */
+  min-height: 100vh;
+  background-color: #0f172a;
+  color: #fff;
+}
+
+/* Hero banner at top of each page */
+.page-hero {
+  padding: 6rem 0 4rem;
+  background: linear-gradient(180deg, #0a1128 0%, #0f172a 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+.page-hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.page-hero h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 1rem;
+  line-height: 1.1;
+}
+
+.page-hero p {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: #94a3b8;
+  max-width: 580px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* Main content area of each page */
+.page-content {
+  padding: 5rem 0 7rem;
+}
+
+/* Utility classes */
+.text-center { text-align: center; }
+
+.section-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  color: #fff;
+  margin-bottom: 3rem;
+}
+
+.max-w-content {
+  max-width: 860px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Grids */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+/* Scroll fade-in initial state (GSAP sets final state) */
+.fade-in {
+  opacity: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .page-hero {
+    padding: 5rem 0 3rem;
+  }
+  .page-content {
+    padding: 3rem 0 5rem;
+  }
+}

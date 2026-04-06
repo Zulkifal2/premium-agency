@@ -1,0 +1,52 @@
+/* Terms Page — legal content styles */
+
+.legal-page .page-hero {
+  background: linear-gradient(135deg, #0a1128 0%, #0f172a 60%, #0a1a1a 100%);
+}
+
+.legal-content {
+  padding-top: 1rem;
+}
+
+.legal-content .fade-in {
+  margin-bottom: 0.5rem;
+}
+
+.legal-content h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.4rem;
+  color: #f97316;
+  margin: 2.5rem 0 0.85rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(249, 115, 22, 0.18);
+}
+
+.legal-content p {
+  font-family: 'Inter', sans-serif;
+  color: #94a3b8;
+  line-height: 1.85;
+  font-size: 1rem;
+}
+
+.legal-content ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 1rem;
+}
+
+.legal-content ul li {
+  font-family: 'Inter', sans-serif;
+  color: #94a3b8;
+  padding: 0.4rem 0 0.4rem 1.5rem;
+  position: relative;
+  line-height: 1.8;
+}
+
+.legal-content ul li::before {
+  content: '›';
+  color: #f97316;
+  position: absolute;
+  left: 0;
+  font-size: 1.3rem;
+  line-height: 1.5;
+}

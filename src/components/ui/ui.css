@@ -1,0 +1,169 @@
+/* UI Components CSS */
+
+.ui-card {
+  background: rgba(255, 255, 255, 0.05); /* Assuming dark mode default */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ui-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Team Card */
+.team-card {
+  text-align: center;
+}
+.team-img-wrapper img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+.team-info {
+  padding: 1.5rem;
+}
+.team-info h3 {
+  font-family: 'Outfit', sans-serif;
+  color: #fff;
+  margin-bottom: 0.5rem;
+}
+.team-info p {
+  color: #f97316; /* Accent color */
+  font-family: 'Inter', sans-serif;
+}
+
+/* Service Card */
+.service-card {
+  padding: 2rem;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+.service-card:hover {
+  transform: scale(1.05) translateY(-5px);
+  border-color: #f97316;
+}
+.service-icon {
+  font-size: 2.5rem;
+  color: #f97316;
+  margin-bottom: 1rem;
+}
+.service-card h3 {
+  font-family: 'Outfit', sans-serif;
+  color: #fff;
+  margin-bottom: 1rem;
+}
+.service-card p {
+  color: #aaa;
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+}
+
+/* Project Card */
+.project-card .project-img {
+  position: relative;
+  overflow: hidden;
+}
+.project-card .project-img img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.project-card:hover .project-img img {
+  transform: scale(1.1);
+}
+.project-overlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(15, 23, 42, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.project-overlay span {
+  color: #fff;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  border: 1px solid #f97316;
+  padding: 0.5rem 1.5rem;
+  border-radius: 30px;
+}
+.project-card:hover .project-overlay {
+  opacity: 1;
+}
+.project-info {
+  padding: 1.5rem;
+}
+.project-info h3 {
+  font-family: 'Outfit', sans-serif;
+  color: #fff;
+  margin-bottom: 0.5rem;
+}
+.project-info p {
+  color: #aaa;
+}
+
+/* Blog Post Card */
+.blog-post-card .blog-img img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.blog-post-card:hover .blog-img img {
+  transform: scale(1.05);
+}
+.blog-content {
+  padding: 1.5rem;
+}
+.blog-date {
+  color: #f97316;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+.blog-content h3 {
+  font-family: 'Outfit', sans-serif;
+  color: #fff;
+  margin-bottom: 1rem;
+}
+.blog-content p {
+  color: #aaa;
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+/* Button overrides for standard usage */
+.btn {
+  font-family: 'Outfit', sans-serif;
+  padding: 0.75rem 1.75rem;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: inline-block;
+  text-decoration: none;
+}
+.btn-primary {
+  background-color: #f97316;
+  color: #fff;
+}
+.btn-primary:hover {
+  background-color: #ea580c;
+  transform: translateY(-2px);
+}
+.btn-outline {
+  background-color: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.btn-outline:hover {
+  border-color: #f97316;
+  color: #f97316;
+}

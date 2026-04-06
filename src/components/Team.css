@@ -1,0 +1,294 @@
+/* =====================================================
+   TEAM — Minimalist Circular Disk Carousel with 3D Flip
+   ===================================================== */
+
+.team-section.team-disk-theme {
+  position: relative;
+  width: 100%;
+  height: 110vh; /* Increased height to accommodate the heading */
+  background: #ffffff;
+  color: #1a1a1a;
+  overflow: hidden;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 5vh;
+}
+
+.team-interface {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-width: 1400px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+}
+
+/* ── Heading ── */
+.team-header-ui {
+  position: absolute;
+  top: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 10;
+}
+
+.team-main-heading {
+  font-family: 'Outfit', sans-serif;
+  font-size: 3.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 2rem;
+  color: #000;
+}
+
+.ui-label.dark {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 0.8rem;
+  letter-spacing: 0.4em;
+  color: #000;
+  margin-bottom: 0.8rem;
+}
+
+.ui-line.dark {
+  width: 180px;
+  height: 2px;
+  background: linear-gradient(to right, transparent, #000, transparent);
+  margin: 0 auto;
+}
+
+/* ── Disk Carousel ── */
+.team-disk-container {
+  width: 100%;
+  height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: visible;
+  margin-top: 4rem;
+}
+
+.team-carousel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.team-disk-card {
+  position: absolute;
+  width: 480px;
+  height: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform, opacity, filter;
+  cursor: pointer;
+  perspective: 1000px;
+}
+
+.disk-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform-style: preserve-3d;
+  z-index: 2;
+}
+
+/* 3D Flip Pivot */
+.team-disk-card.is-flipped .disk-inner {
+  transform: rotateY(180deg);
+}
+
+.disk-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  backface-visibility: hidden;
+  overflow: hidden;
+}
+
+/* Front Face: Character Image */
+.disk-front {
+  background: #f7f9fc;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.1);
+}
+
+.team-disk-card.active .disk-front {
+  box-shadow: 0 50px 120px rgba(0, 0, 0, 0.2);
+}
+
+.disk-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.8s ease;
+}
+
+/* Back Face: Navy Blue Info */
+.disk-back {
+  background: #0a192f;
+  color: #ffffff;
+  transform: rotateY(180deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  z-index: 1;
+}
+
+.back-content {
+  text-align: center;
+  max-width: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.back-role {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #64ffda; /* Teal accent */
+}
+
+.back-name {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.back-desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  opacity: 0.85;
+}
+
+.back-accent {
+  width: 40px;
+  height: 2px;
+  background: #64ffda;
+  margin-top: 1rem;
+}
+
+.disk-shadow {
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+  transform: translateX(-50%) rotateX(80deg);
+  width: 80%;
+  height: 60px;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.08) 0%, transparent 70%);
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.6;
+  transition: opacity 0.8s ease;
+}
+
+.team-disk-card.active .disk-shadow {
+  opacity: 1;
+  width: 90%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.15) 0%, transparent 70%);
+}
+
+/* ── Navigation UI ── */
+.team-nav-ui {
+  position: absolute;
+  bottom: 4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+  z-index: 20;
+}
+
+.nav-arrow.dark {
+  background: none;
+  border: none;
+  color: #000;
+  opacity: 0.3;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.nav-arrow.dark:hover {
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+.nav-indicators.dark {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.indicator.dark {
+  width: 10px;
+  height: 10px;
+  border: 2px solid rgba(0, 0, 0, 0.2);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.indicator.dark.active {
+  background: #000;
+  border-color: #000;
+  transform: scale(1.4);
+}
+
+/* ── Side Accents ── */
+.ui-side-decorator.dark {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  color: rgba(0, 0, 0, 0.15);
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  writing-mode: vertical-rl;
+  text-transform: uppercase;
+}
+
+.ui-side-decorator.left { left: 4rem; top: 50%; transform: translateY(-50%); }
+.ui-side-decorator.right { right: 4rem; top: 50%; transform: translateY(-50%); }
+
+/* Responsive Scaling */
+@media (max-width: 1200px) {
+  .team-main-heading { font-size: 2.8rem; }
+  .team-disk-card { width: 400px; height: 400px; }
+}
+
+@media (max-width: 768px) {
+  .team-main-heading { font-size: 2.2rem; top: 4rem; }
+  .team-disk-card { width: 300px; height: 300px; }
+  .team-nav-ui { gap: 2rem; bottom: 4rem; }
+  .nav-arrow.dark svg { width: 32px; height: 32px; }
+}

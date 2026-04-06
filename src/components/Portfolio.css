@@ -1,0 +1,588 @@
+/* =====================================================
+   PORTFOLIO — Portfolio.css
+   Premium cinematic slider redesign.
+   ===================================================== */
+
+/* ── Section shell ─────────────────────────────────── */
+.pf-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  /* Dynamic Background System */
+  background: radial-gradient(circle at center,
+      rgba(255, 255, 255, 0.05),
+      transparent 60%), #060c1a;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── Intro Overlay ─── */
+.pf-intro {
+  position: absolute;
+  inset: 0;
+  z-index: 9999;
+  background: #060c1a;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+.pf-intro-core {
+  position: relative;
+  margin-top: 85px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  will-change: transform;
+}
+
+.pf-intro-text {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.1rem 1.4rem;
+  width: 85vw;
+  max-width: 1200px;
+}
+
+.pf-word {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(2.5rem, 6.5vw, 5.5rem);
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.03em;
+  opacity: 0;
+  will-change: transform, opacity;
+  user-select: none;
+}
+
+.pf-orb {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  will-change: transform, opacity;
+  z-index: 20;
+  /* Fix 6: Keep above stage */
+}
+
+.pf-hex-bg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 50;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* ─── Premium Header ─── */
+.pf-header {
+  position: absolute;
+  top: 4rem;
+  right: 5rem;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.85);
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  z-index: 100;
+  opacity: 0;
+  /* JS reveals this */
+}
+
+/* ─── Main Stage ─── */
+.pf-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  position: relative;
+  /* Fix 5: Visibility lock to prevent flicker */
+  opacity: 0;
+  visibility: hidden;
+  z-index: 10;
+}
+
+/* Radial Glow behind active project */
+.pf-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120vh;
+  height: 80vh;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(ellipse 60% 50% at center,
+      var(--ag, rgba(249, 115, 22, 0.15)),
+      transparent 80%);
+  transition: background 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  filter: blur(80px);
+}
+
+/* ─── Project Slides ─── */
+.pf-slides {
+  position: relative;
+  flex: 1;
+  height: 100%;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.pf-slide {
+  position: absolute;
+  /* Bullet-proof centering: left+right:0 + auto margins centers regardless of viewport */
+  top: 50%;
+  left: 0;
+  right: 0;
+  margin-left: auto;
+  margin-right: auto;
+  width: 88vw;
+  max-width: 1300px;
+  height: 68vh;
+  /* Shift up by 8vh to clear the deck dock */
+  margin-top: calc(-34vh - 4vh); /* tiny upward nudge */
+  /* background injected inline as chromatic gradient */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 36px;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+
+  opacity: 0;
+  will-change: transform, opacity;
+  pointer-events: none;
+  backface-visibility: hidden;
+}
+
+.pf-slide.is-active {
+  pointer-events: auto;
+}
+
+/* Visual Column */
+.pf-visual {
+  position: relative;
+  width: 100%;
+  height: 100%; /* fill the full card height */
+  border-radius: 0; /* no radius - clipped by slide overflow */
+  overflow: hidden;
+  background: #101827;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 50px 120px -30px rgba(0, 0, 0, 0.8),
+    0 0 80px -20px var(--ag);
+  transition: box-shadow 1s ease;
+}
+
+.pf-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.02);
+  transition: transform 12s linear;
+}
+
+.pf-slide.is-active .pf-visual img {
+  transform: scale(1.1);
+}
+
+.pf-visual-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Info Column */
+.pf-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* vertically center inside equal column */
+  gap: 1.4rem;
+  padding: 3.5rem 3.5rem 3.5rem 3rem;
+  height: 100%;
+  box-sizing: border-box;
+  overflow: hidden; /* don't let content escape */
+}
+
+.pf-eyebrow {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin-bottom: -0.5rem;
+}
+
+.pf-eyebrow strong {
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+}
+
+.pf-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(1.8rem, 3vw, 3.2rem); /* tightened for 1fr column */
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.pf-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.pf-tag {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 100px;
+  padding: 0.4rem 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.7);
+  transition: all 0.3s ease;
+}
+
+.pf-tag:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #fff;
+}
+
+.pf-result {
+  max-width: 100%; /* fill column, was 340px which overflowed */
+  border: 1px solid;
+  border-radius: 16px;
+  padding: 1.1rem 1.4rem;
+  backdrop-filter: blur(20px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  box-shadow: 0 15px 40px -10px rgba(0, 0, 0, 0.3);
+}
+
+.pf-result-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+.pf-result-value {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.pf-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 2rem;
+  border: none;
+  border-radius: 100px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #fff;
+  cursor: pointer;
+  width: fit-content;
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.4);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pf-cta span {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.pf-cta:hover {
+  transform: translateY(-4px) scale(1.05);
+  filter: brightness(1.15);
+  box-shadow: 0 15px 45px -10px rgba(0, 0, 0, 0.5);
+}
+
+.pf-cta:hover span {
+  transform: translateX(6px);
+}
+
+/* =====================================================
+   VERTICAL CARD NAVIGATION (RIGHT SIDE)
+   ===================================================== */
+.pf-cards {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) translateY(35px); /* Entire deck sits lower by default */
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 100;
+  padding-bottom: 0px; /* Removes previous gap! Now flush to absolute bottom */
+  pointer-events: auto;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Entire deck rises collectively on hover OR when a card is selected */
+.pf-cards:hover,
+.pf-cards:has(.is-active) {
+  transform: translateX(-50%) translateY(0px); /* Brings the entire collection up gracefully */
+}
+
+.pf-card {
+  position: relative;
+  width: 240px;
+  height: 180px;
+  margin-left: -190px;
+  margin-right: 0px;
+  border-radius: 12px 12px 0 0;
+  cursor: pointer;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), filter 0.5s linear, margin-right 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  filter: brightness(0.6);
+  transform: translateY(80px);
+  z-index: auto; /* Clean layers */
+}
+
+.pf-card:first-child {
+  margin-left: 0;
+}
+
+/* Hover parts the deck open naturally */
+.pf-card:hover {
+  transform: translateY(65px); /* Very small 15px pop up */
+  filter: brightness(0.95);
+  z-index: 200 !important;
+  margin-right: 190px; /* Perfectly cancels next card's -190px margin, revealing this full card! */
+}
+
+/* Active locks the parted deck open */
+.pf-card.is-active {
+  transform: translateY(55px); /* Very small 25px pop up */
+  filter: brightness(1.2);
+  z-index: 100 !important;
+  margin-right: 190px; /* Keeps face revealed */
+  box-shadow: -10px -10px 50px rgba(0, 0, 0, 0.9);
+}
+
+.pf-card-edge {
+  position: absolute;
+  left: 0;
+  bottom: 80px;
+  width: 50px;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 20px;
+  justify-content: center;
+}
+
+.pf-card-edge span {
+  transform: rotate(-90deg) translateX(50%);
+  transform-origin: bottom center;
+  white-space: nowrap;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+.pf-card-face {
+  position: absolute;
+  top: 15px;
+  left: 55px;
+  right: 10px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.pf-card:hover .pf-card-face,
+.pf-card.is-active .pf-card-face {
+  opacity: 1;
+}
+
+.pf-card-name {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #fff;
+  line-height: 1.1;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pf-bottom-cta {
+  position: absolute;
+  top: 4rem;
+  left: 5rem;
+  display: none;
+  /* Hidden, functionality replaced by bottom dock */
+}
+
+.pf-bottom-cta span {
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.pf-scroll-arrow {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  animation: bounceArrow 1.2s infinite;
+}
+
+@keyframes bounceArrow {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+/* =====================================================
+   SCROLL GUIDE
+   ===================================================== */
+.pf-guide {
+  position: absolute;
+  bottom: 40px;
+  right: 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  color: rgba(255, 255, 255, 0.35);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.pf-guide svg {
+  opacity: 0.5;
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+@media (max-width: 1200px) {
+  .pf-slide {
+    gap: 3rem;
+    padding: 5vh 5vw;
+  }
+
+  .pf-visual {
+    aspect-ratio: 16 / 11;
+  }
+
+  .pf-header {
+    right: 3rem;
+    top: 3rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .pf-section {
+    height: auto;
+    min-height: 100vh;
+    flex-direction: column;
+  }
+
+  .pf-stage {
+    flex-direction: column;
+  }
+
+  .pf-slides {
+    height: auto;
+  }
+
+  .pf-slide {
+    position: relative;
+    grid-template-columns: 1fr;
+    padding: 10vh 2rem 5vh;
+    gap: 2.5rem;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .pf-header {
+    right: 2rem;
+    top: 2rem;
+    font-size: 0.75rem;
+  }
+
+  .pf-cards {
+    width: 100%;
+    flex-direction: row;
+    height: auto;
+    padding: 2rem 1rem;
+    gap: 0.8rem;
+    justify-content: center;
+  }
+
+  .pf-card {
+    width: auto !important;
+    height: auto !important;
+    border-radius: 12px;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    transform: none !important;
+  }
+
+  .pf-card-name-vertical {
+    display: none;
+  }
+
+  .pf-card-content-full {
+    opacity: 1;
+    transform: none;
+    padding: 1rem;
+  }
+
+  .pf-card-body {
+    height: auto;
+  }
+
+  .pf-card-name {
+    font-size: 0.9rem;
+  }
+
+  .pf-card-co {
+    display: none;
+  }
+}

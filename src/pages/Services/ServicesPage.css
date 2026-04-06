@@ -1,0 +1,11 @@
+/* Services Page — page-specific overrides only */
+
+.services-page .page-hero {
+  background: linear-gradient(135deg, #0a1128 0%, #0f172a 60%, #0a1f1a 100%);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+}
